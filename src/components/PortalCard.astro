@@ -1,0 +1,108 @@
+
+---
+import PortalIcon from './PortalIcon.astro';
+
+import type {
+    Portal,
+    PortalStatus
+} from '../data/portais';
+
+
+/* 01 — PROPRIEDADES DO COMPONENTE */
+
+interface Props {
+    portal: Portal;
+}
+
+const { portal } = Astro.props;
+
+
+/* 02 — RÓTULOS DE DISPONIBILIDADE */
+
+const statusLabels: Record<PortalStatus, string> = {
+
+    disponivel: 'Disponível',
+
+    desenvolvimento: 'Em desenvolvimento',
+
+    planejado: 'Planejado'
+
+};
+
+
+/* 03 — VERIFICAÇÃO DA DISPONIBILIDADE */
+
+const disponivel = portal.status === 'disponivel';
+---
+
+<article
+    class:list={[
+        'portal',
+        portal.id,
+        {
+            destaque: portal.destaque,
+            disponivel: disponivel
+        }
+    ]}
+>
+
+    <!-- ÍCONE VETORIAL -->
+
+    <div class="portal-icon">
+
+        <PortalIcon
+            name={portal.id}
+            size={48}
+        />
+
+    </div>
+
+
+    <!-- CONTEÚDO DO CARTÃO -->
+
+    <div class="portal-content">
+
+        <!-- SIGLA E STATUS -->
+
+        <div class="portal-top">
+
+            <h3>{portal.sigla}</h3>
+
+            <span class="status">
+
+                {statusLabels[portal.status]}
+
+            </span>
+
+        </div>
+
+
+        <!-- NOME DO PORTAL -->
+
+        <h4>{portal.nome}</h4>
+
+
+        <!-- DESCRIÇÃO -->
+
+        <p>{portal.descricao}</p>
+
+
+        <!-- LINK DE ACESSO -->
+
+        {portal.status === 'disponivel' && (
+
+            <a
+                class="cta"
+                href={portal.url}
+                aria-label={`Acessar ${portal.nome}`}
+            >
+
+                Acessar portal →
+
+            </a>
+
+        )}
+
+    </div>
+
+</article>

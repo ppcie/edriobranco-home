@@ -1,0 +1,140 @@
+
+---
+import Logo from './Logo.astro';
+
+const anoAtual = new Date().getFullYear();
+---
+
+<footer id="sobre">
+
+    <!-- 01 — APRESENTAÇÃO INSTITUCIONAL -->
+
+    <div class="wrap footer-inner">
+
+        <div>
+
+            <h2>Sobre o projeto</h2>
+
+            <p>
+                Uma iniciativa dedicada à produção
+                e à disseminação do conhecimento
+                científico, técnico e educacional,
+                integrando teoria, prática e
+                recursos interativos.
+            </p>
+
+        </div>
+
+
+        <!-- 02 — IDENTIDADE VISUAL -->
+
+        <div class="footer-identity">
+
+            <div class="footer-brand">
+
+                <Logo size={40} />
+
+                <span>EDRIOBRANCO</span>
+
+            </div>
+
+            <p class="footer-tagline">
+
+                Ciência · Tecnologia · Educação
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- 03 — INFORMAÇÕES COMPLEMENTARES -->
+
+    <div class="wrap footer-bottom">
+
+        <p>
+            © {anoAtual} EDRIOBRANCO
+        </p>
+
+        <a href="#inicio">
+            Voltar ao início ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+<style>
+
+    .footer-identity {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 1.15rem;
+    }
+
+    .footer-brand span {
+        border-left: 1px solid var(--gold);
+        padding-left: 12px;
+    }
+
+    .footer-identity .footer-tagline {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        border-top: 1px solid #ffffff25;
+
+        padding: 16px 0;
+
+        font-size: 0.85rem;
+        color: #dbe3ea;
+    }
+
+    .footer-bottom p {
+        margin: 0;
+    }
+
+    .footer-bottom a {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .footer-bottom a:hover {
+        text-decoration: underline;
+        color: white;
+    }
+
+    @media (max-width: 640px) {
+
+        .footer-brand {
+            font-size: 1rem;
+        }
+
+        .footer-bottom {
+            font-size: 0.8rem;
+        }
+
+    }
+
+</style>

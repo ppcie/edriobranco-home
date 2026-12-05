@@ -1,0 +1,90 @@
+
+---
+/* ==================================================
+   EDRIOBRANCO — Portal principal
+   Versão: v0.10
+   ================================================== */
+
+import Base from '../layouts/Base.astro';
+
+import Header from '../components/Header.astro';
+
+import Hero from '../components/Hero.astro';
+
+import PortalCard from '../components/PortalCard.astro';
+
+import Footer from '../components/Footer.astro';
+
+import { portais } from '../data/portais';
+---
+
+<Base
+    title="EDRIOBRANCO — Conhecimento conectado à prática."
+    description="Ciência, matemática, engenharia, segurança contra incêndio e educação reunidas em um ecossistema de conhecimento e recursos interativos."
+>
+
+    <!-- 01 — CABEÇALHO -->
+
+    <Header />
+
+
+    <!-- 02 — CONTEÚDO PRINCIPAL -->
+
+    <main
+        id="conteudo-principal"
+        tabindex="-1"
+    >
+
+        <!-- BANNER DE APRESENTAÇÃO -->
+
+        <Hero />
+
+
+        <!-- PORTAIS TEMÁTICOS -->
+
+        <section
+            id="portais"
+            class="wrap"
+            aria-labelledby="titulo-portais"
+        >
+
+            <div class="section-heading">
+
+                <h2 id="titulo-portais">
+
+                    Explore os portais
+
+                </h2>
+
+                <p>
+
+                    Acesse os ambientes temáticos
+                    do ecossistema EDRIOBRANCO.
+
+                </p>
+
+            </div>
+
+
+            <!-- CARTÕES GERADOS AUTOMATICAMENTE -->
+
+            <div class="portals">
+
+                {portais.map((portal) => (
+
+                    <PortalCard portal={portal} />
+
+                ))}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 03 — RODAPÉ -->
+
+    <Footer />
+
+</Base>

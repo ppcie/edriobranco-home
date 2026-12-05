@@ -1,0 +1,482 @@
+
+/* ==================================================
+   EDRIOBRANCO — Design System
+   Versão inicial: v0.10
+   ================================================== */
+
+
+/* 01 — DESIGN TOKENS */
+
+:root {
+    --primary: #10263e;
+    --accent: #0d766e;
+    --gold: #c7a35b;
+    --background: #f4f7fa;
+    --surface: #ffffff;
+    --muted: #526577;
+    --border: #dbe3ea;
+
+    --font-family: system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --container-width: 1200px;
+    --container-padding: 24px;
+
+    --radius-sm: 8px;
+    --radius-lg: 15px;
+
+    --shadow-card: 0 3px 8px #10263e0b;
+}
+
+
+/* 02 — CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    color: var(--primary);
+    background: var(--background);
+    line-height: 1.55;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+}
+
+
+/* 03 — CONTAINER PRINCIPAL */
+
+.wrap {
+    width: min(
+        var(--container-width),
+        calc(100% - 2 * var(--container-padding))
+    );
+    margin-inline: auto;
+}
+
+
+/* 04 — CABEÇALHO */
+
+header,
+footer {
+    background: var(--primary);
+    color: white;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    font-size: clamp(1rem, 2.5vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.brand svg {
+    width: 48px;
+    height: 48px;
+    flex: none;
+}
+
+.brand span {
+    border-left: 1px solid var(--gold);
+    padding-left: 14px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* 05 — BANNER PRINCIPAL */
+
+.hero {
+    background: linear-gradient(
+        110deg,
+        var(--primary),
+        #064354
+    );
+    color: white;
+    border-top: 1px solid #ffffff22;
+    overflow: hidden;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 16px;
+    min-height: 290px;
+    padding: 38px 0;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.09;
+    letter-spacing: -0.04em;
+    margin: 0;
+    max-width: 680px;
+}
+
+.hero h1::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: var(--gold);
+    margin: 23px 0;
+}
+
+.hero p {
+    font-size: 1.12rem;
+    margin: 0;
+    color: #e5edf3;
+}
+
+.hero-art {
+    width: 100%;
+    height: auto;
+}
+
+
+/* 06 — TÍTULOS DAS SEÇÕES */
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 30px 0 22px;
+}
+
+.section-heading h2 {
+    border-left: 4px solid var(--gold);
+    padding-left: 16px;
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+}
+
+
+/* 07 — GRADE DOS PORTAIS */
+
+.portals {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+
+/* 08 — CARTÕES DOS PORTAIS */
+
+.portal {
+    grid-column: span 2;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    box-shadow: var(--shadow-card);
+}
+
+.portal.destaque {
+    grid-column: span 4;
+    border-top: 4px solid var(--accent);
+}
+
+.portal.sci {
+    grid-column: span 2;
+}
+
+.portal-icon {
+    width: 66px;
+    height: 66px;
+    flex: none;
+    color: var(--accent);
+    border-right: 1px solid var(--gold);
+    padding-right: 12px;
+}
+
+.sci .portal-icon {
+    color: #997126;
+}
+
+.portal-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.portal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.portal h3 {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.portal h4 {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin: 7px 0;
+}
+
+.portal p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+
+/* 09 — INDICADORES DE DISPONIBILIDADE */
+
+.status {
+    font-size: 0.75rem;
+    font-weight: 650;
+    border-radius: 20px;
+    background: #f5ecda;
+    color: #75551c;
+    padding: 4px 9px;
+    white-space: nowrap;
+}
+
+.portal.disponivel .status {
+    background: #def4eb;
+    color: #075c51;
+}
+
+
+/* 10 — BOTÕES DE ACESSO */
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    background: var(--accent);
+    color: white;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+.cta:hover {
+    background: #095b55;
+}
+
+
+/* 11 — RODAPÉ */
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 30px;
+    padding: 26px 0;
+}
+
+.footer-inner h2 {
+    font-size: 1.1rem;
+    margin: 0 0 6px;
+}
+
+.footer-inner p {
+    font-size: 0.9rem;
+    color: #dbe3ea;
+    margin: 0;
+    max-width: 680px;
+}
+
+
+/* 12 — ACESSIBILIDADE */
+
+.skip {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    background: white;
+    color: var(--primary);
+    padding: 10px;
+    z-index: 2;
+}
+
+.skip:focus {
+    top: 10px;
+}
+
+
+/* 13 — RESPONSIVIDADE: TABLETS */
+
+@media (max-width: 960px) {
+
+    .portal.destaque,
+    .portal.sci {
+        grid-column: span 3;
+    }
+
+    .portal {
+        flex-direction: column;
+    }
+
+    .portal-icon {
+        border-right: 0;
+        padding-right: 0;
+        width: 50px;
+        height: 50px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading p {
+        margin: 10px 0 0 20px;
+    }
+}
+
+
+/* 14 — RESPONSIVIDADE: SMARTPHONES */
+
+@media (max-width: 640px) {
+
+    :root {
+        --container-padding: 16px;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 0;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .brand span {
+        padding-left: 10px;
+    }
+
+    nav {
+        gap: 18px;
+        font-size: 0.9rem;
+    }
+
+    nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 28px 0 12px;
+        gap: 12px;
+    }
+
+    .hero-art {
+        max-height: 160px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .portals {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .portal,
+    .portal.destaque,
+    .portal.sci {
+        grid-column: 1;
+        flex-direction: row;
+        padding: 16px;
+        gap: 13px;
+    }
+
+    .portal-icon {
+        border-right: 1px solid var(--gold);
+        padding-right: 9px;
+        width: 52px;
+        height: 52px;
+    }
+
+    .portal h3 {
+        font-size: 1.3rem;
+    }
+
+    .section-heading {
+        margin-top: 24px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    
+}
+
+
+/* 15 — PREFERÊNCIAS DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}

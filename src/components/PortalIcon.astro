@@ -1,0 +1,186 @@
+
+---
+interface Props {
+    name: 'mat' | 'sci' | 'lab' | 'pericia' | 'blog';
+    size?: number;
+}
+
+const { name, size = 64 } = Astro.props;
+---
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    width={size}
+    height={size}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+>
+
+    <!-- MAT — Matemática Comentada -->
+
+    {name === 'mat' && (
+
+        <g>
+
+            <path d="
+                M5 55
+                L25 8
+                L45 55
+                Z
+            " />
+
+            <path d="
+                M5 55 L35 32
+                M45 55 L15 32
+                M25 8 V55
+            " />
+
+            <circle
+                cx="25"
+                cy="40"
+                r="2.6"
+                fill="currentColor"
+            />
+
+            <path d="
+                M60 10
+                H45
+                L53 20
+                L45 30
+                H60
+            " />
+
+        </g>
+
+    )}
+
+
+    <!-- SCI — Segurança Contra Incêndio -->
+
+    {name === 'sci' && (
+
+        <g>
+
+            <path d="
+                M32 5
+                L55 14
+                V33
+                Q55 47 32 59
+                Q9 47 9 33
+                V14
+                Z
+            " />
+
+            <path d="
+                M32 18
+                C36 28 44 30 44 39
+                A12 12 0 0 1 20 39
+                C20 32 26 26 32 18
+                Z
+            " />
+
+            <path d="
+                M32 32
+                Q44 45 32 49
+                Q20 45 32 32
+                Z
+            " />
+
+        </g>
+
+    )}
+
+
+    <!-- LAB — Laboratórios Virtuais -->
+
+    {name === 'lab' && (
+
+        <g>
+
+            <path d="
+                M23 7 H41
+
+                M26 7
+                V27
+                L10 51
+                Q8 57 16 57
+                H48
+                Q56 57 54 51
+                L38 27
+                V7
+            " />
+
+            <path d="M19 38 H45" />
+
+            <circle cx="28" cy="45" r="2.5" />
+
+            <circle cx="39" cy="50" r="2" />
+
+            <circle cx="34" cy="31" r="1.5" />
+
+        </g>
+
+    )}
+
+
+    <!-- PERÍCIA — Perícia de Incêndio -->
+
+    {name === 'pericia' && (
+
+        <g>
+
+            <circle
+                cx="26"
+                cy="25"
+                r="18"
+            />
+
+            <path d="M39 39 L58 58" />
+
+            <path d="
+                M17 25
+                L24 32
+                L35 20
+            " />
+
+        </g>
+
+    )}
+
+
+    <!-- BLOG — Artigos e publicações -->
+
+    {name === 'blog' && (
+
+        <g>
+
+            <path d="
+                M32 15
+                Q19 5 5 12
+                V52
+                Q19 45 32 55
+                Q45 45 59 52
+                V12
+                Q45 5 32 15
+                V55
+            " />
+
+            <path d="
+                M12 22 Q20 18 26 24
+                M12 32 Q20 28 26 34
+
+                M38 24 Q45 18 52 22
+                M38 34 Q45 28 52 32
+            " />
+
+        </g>
+
+    )}
+
+</svg>
