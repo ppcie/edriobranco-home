@@ -1,0 +1,66 @@
+
+name: Publicar EDRIOBRANCO no GitHub Pages
+
+# 01 — GATILHOS DE EXECUCAO
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+
+# 02 — PERMISSOES
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+
+# 03 — CONTROLE DE EXECUCOES
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+
+# 04 — TAREFAS
+
+jobs:
+
+  # COMPILACAO DO ASTRO
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Obter codigo-fonte
+        uses: actions/checkout@v6
+
+      - name: Instalar dependencias e compilar
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+
+
+  # PUBLICACAO NO GITHUB PAGES
+
+  deploy:
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Publicar portal
+        id: deployment
+        uses: actions/deploy-pages@v4
