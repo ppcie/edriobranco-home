@@ -1,21 +1,27 @@
 
 /* ==================================================
    EDRIOBRANCO — Cadastro dos portais
-   Versão inicial: v0.10
+   Versão: v0.11
    ================================================== */
 
 
-/* 01 — TIPOS DE IDENTIFICAÇÃO */
+/* 01 — IDENTIFICADOR DOS PORTAIS */
 
-export type PortalId =
+export type PortalId = string;
+
+
+/* 02 — BIBLIOTECA DE ÍCONES */
+
+export type PortalIconName =
     | 'mat'
     | 'sci'
     | 'lab'
     | 'pericia'
-    | 'blog';
+    | 'blog'
+    | 'generico';
 
 
-/* 02 — ESTADOS DE DISPONIBILIDADE */
+/* 03 — ESTADOS DE DISPONIBILIDADE */
 
 export type PortalStatus =
     | 'disponivel'
@@ -23,11 +29,13 @@ export type PortalStatus =
     | 'planejado';
 
 
-/* 03 — ESTRUTURA DE DADOS */
+/* 04 — ESTRUTURA BASE DOS PORTAIS */
 
 interface PortalBase {
 
     id: PortalId;
+
+    icone: PortalIconName;
 
     sigla: string;
 
@@ -35,9 +43,10 @@ interface PortalBase {
 
     descricao: string;
 
-    destaque: boolean;
-
 }
+
+
+/* 05 — CONTROLE DE DISPONIBILIDADE */
 
 export type Portal = PortalBase & (
 
@@ -54,7 +63,7 @@ export type Portal = PortalBase & (
 );
 
 
-/* 04 — CADASTRO DOS PORTAIS */
+/* 06 — CADASTRO DOS PORTAIS */
 
 export const portais: Portal[] = [
 
@@ -62,6 +71,8 @@ export const portais: Portal[] = [
 
     {
         id: 'mat',
+
+        icone: 'mat',
 
         sigla: 'MAT',
 
@@ -72,9 +83,7 @@ export const portais: Portal[] = [
 
         status: 'disponivel',
 
-        url: 'https://mat.edriobranco.com/',
-
-        destaque: true
+        url: 'https://mat.edriobranco.com/'
     },
 
 
@@ -82,6 +91,8 @@ export const portais: Portal[] = [
 
     {
         id: 'sci',
+
+        icone: 'sci',
 
         sigla: 'SCI',
 
@@ -92,9 +103,7 @@ export const portais: Portal[] = [
 
         status: 'planejado',
 
-        url: null,
-
-        destaque: false
+        url: null
     },
 
 
@@ -102,6 +111,8 @@ export const portais: Portal[] = [
 
     {
         id: 'lab',
+
+        icone: 'lab',
 
         sigla: 'LAB',
 
@@ -112,9 +123,7 @@ export const portais: Portal[] = [
 
         status: 'planejado',
 
-        url: null,
-
-        destaque: false
+        url: null
     },
 
 
@@ -122,6 +131,8 @@ export const portais: Portal[] = [
 
     {
         id: 'pericia',
+
+        icone: 'pericia',
 
         sigla: 'PERÍCIA',
 
@@ -132,9 +143,7 @@ export const portais: Portal[] = [
 
         status: 'planejado',
 
-        url: null,
-
-        destaque: false
+        url: null
     },
 
 
@@ -142,6 +151,8 @@ export const portais: Portal[] = [
 
     {
         id: 'blog',
+
+        icone: 'blog',
 
         sigla: 'BLOG',
 
@@ -152,9 +163,58 @@ export const portais: Portal[] = [
 
         status: 'planejado',
 
-        url: null,
-
-        destaque: false
+        url: null
     }
+
+
+    // PORTAIS TEMPORÁRIOS — TESTE DE ESCALABILIDADE
+
+    /*{
+        id: 'engenharia-civil',
+        icone: 'generico',
+        sigla: 'ENG',
+        nome: 'Engenharia Civil',
+        descricao:
+            'Fundamentos, projetos, estruturas e aplicações da engenharia civil.',
+        status: 'planejado',
+        url: null
+    },
+
+    {
+        id: 'esp32',
+        icone: 'generico',
+        sigla: 'ESP32',
+        nome: 'Microcontroladores ESP32',
+        descricao:
+            'Programação, automação, sensores e sistemas embarcados.',
+        status: 'planejado',
+        url: null
+    },
+
+    {
+        id: 'eletronica',
+        icone: 'generico',
+        sigla: 'ELETRÔNICA',
+        nome: 'Eletrônica Aplicada',
+        descricao:
+            'Circuitos analógicos, digitais, componentes e experimentos.',
+        status: 'planejado',
+        url: null
+    },
+
+    {
+        id: 'iot',
+        icone: 'generico',
+        sigla: 'IoT',
+        nome: 'Internet das Coisas',
+        descricao:
+            'Dispositivos conectados, monitoramento e automação inteligente.',
+        status: 'planejado',
+        url: null
+    }*/
+
+
+
+
 
 ];

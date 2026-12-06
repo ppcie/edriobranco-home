@@ -1,7 +1,14 @@
 
 ---
+/* ==================================================
+   EDRIOBRANCO — Biblioteca de ícones
+   Versão: v0.11
+   ================================================== */
+
+import type { PortalIconName } from '../data/portais';
+
 interface Props {
-    name: 'mat' | 'sci' | 'lab' | 'pericia' | 'blog';
+    name: PortalIconName;
     size?: number;
 }
 
@@ -22,7 +29,7 @@ const { name, size = 64 } = Astro.props;
     focusable="false"
 >
 
-    <!-- MAT — Matemática Comentada -->
+    <!-- 01 — MATEMÁTICA -->
 
     {name === 'mat' && (
 
@@ -61,7 +68,7 @@ const { name, size = 64 } = Astro.props;
     )}
 
 
-    <!-- SCI — Segurança Contra Incêndio -->
+    <!-- 02 — SEGURANÇA CONTRA INCÊNDIO -->
 
     {name === 'sci' && (
 
@@ -97,7 +104,7 @@ const { name, size = 64 } = Astro.props;
     )}
 
 
-    <!-- LAB — Laboratórios Virtuais -->
+    <!-- 03 — LABORATÓRIOS -->
 
     {name === 'lab' && (
 
@@ -129,7 +136,7 @@ const { name, size = 64 } = Astro.props;
     )}
 
 
-    <!-- PERÍCIA — Perícia de Incêndio -->
+    <!-- 04 — PERÍCIA -->
 
     {name === 'pericia' && (
 
@@ -154,7 +161,7 @@ const { name, size = 64 } = Astro.props;
     )}
 
 
-    <!-- BLOG — Artigos e publicações -->
+    <!-- 05 — PUBLICAÇÕES -->
 
     {name === 'blog' && (
 
@@ -177,6 +184,37 @@ const { name, size = 64 } = Astro.props;
 
                 M38 24 Q45 18 52 22
                 M38 34 Q45 28 52 32
+            " />
+
+        </g>
+
+    )}
+
+
+    <!-- 06 — ÍCONE GENÉRICO -->
+
+    {name === 'generico' && (
+
+        <g>
+
+            <path d="
+                M32 5
+                L58 19
+                L32 33
+                L6 19
+                Z
+            " />
+
+            <path d="
+                M6 30
+                L32 44
+                L58 30
+            " />
+
+            <path d="
+                M6 41
+                L32 55
+                L58 41
             " />
 
         </g>

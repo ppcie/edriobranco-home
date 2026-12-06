@@ -1,5 +1,10 @@
 
 ---
+/* ==================================================
+   EDRIOBRANCO — Cartão de portal
+   Versão: v0.11
+   ================================================== */
+
 import PortalIcon from './PortalIcon.astro';
 
 import type {
@@ -28,41 +33,38 @@ const statusLabels: Record<PortalStatus, string> = {
     planejado: 'Planejado'
 
 };
-
-
-/* 03 — VERIFICAÇÃO DA DISPONIBILIDADE */
-
-const disponivel = portal.status === 'disponivel';
 ---
 
 <article
     class:list={[
         'portal',
-        portal.id,
-        {
-            destaque: portal.destaque,
-            disponivel: disponivel
-        }
+        portal.status
     ]}
+    data-portal={portal.id}
 >
 
-    <!-- ÍCONE VETORIAL -->
+    <!-- 01 — ÍCONE VETORIAL -->
 
-    <div class="portal-icon">
+    <div
+        class:list={[
+            'portal-icon',
+            `icone-${portal.icone}`
+        ]}
+    >
 
         <PortalIcon
-            name={portal.id}
+            name={portal.icone}
             size={48}
         />
 
     </div>
 
 
-    <!-- CONTEÚDO DO CARTÃO -->
+    <!-- 02 — CONTEÚDO DO CARTÃO -->
 
     <div class="portal-content">
 
-        <!-- SIGLA E STATUS -->
+        <!-- SIGLA E DISPONIBILIDADE -->
 
         <div class="portal-top">
 
@@ -87,21 +89,25 @@ const disponivel = portal.status === 'disponivel';
         <p>{portal.descricao}</p>
 
 
-        <!-- LINK DE ACESSO -->
+        <!-- 03 — ÁREA DE ACESSO -->
 
-        {portal.status === 'disponivel' && (
+        <div class="portal-actions">
 
-            <a
-                class="cta"
-                href={portal.url}
-                aria-label={`Acessar ${portal.nome}`}
-            >
+            {portal.status === 'disponivel' && (
 
-                Acessar portal →
+                <a
+                    class="cta"
+                    href={portal.url}
+                    aria-label={`Acessar ${portal.nome}`}
+                >
 
-            </a>
+                    Acessar portal →
 
-        )}
+                </a>
+
+            )}
+
+        </div>
 
     </div>
 
