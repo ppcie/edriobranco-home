@@ -1,43 +1,186 @@
-# Astro Starter Kit: Minimal
 
-```sh
-npm create astro@latest -- --template minimal
-```
+# EDRIOBRANCO
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+> Conhecimento conectado à prática.
 
-## 🚀 Project Structure
+![Versão](https://img.shields.io/badge/versão-v0.11-0d766e)
+![Astro](https://img.shields.io/badge/Astro-Frontend-orange)
+![TypeScript](https://img.shields.io/badge/TypeScript-Dados-3178C6)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Hospedagem-10263e)
 
-Inside of your Astro project, you'll see the following folders and files:
+## 1. Sobre o projeto
+
+O EDRIOBRANCO é um ecossistema digital científico,
+técnico e educacional dedicado à integração entre
+ciência, matemática, engenharia e educação.
+
+O frontend principal funciona como porta de entrada
+para os portais temáticos do ecossistema.
+
+**Endereço oficial:** https://edriobranco.com/
+
+## 2. Portais
+
+| Portal | Área temática | Situação |
+|---|---|---|
+| MAT | Matemática Comentada | Disponível |
+| SCI | Segurança Contra Incêndio | Planejado |
+| LAB | Laboratórios Virtuais | Planejado |
+| PERÍCIA | Perícia de Incêndio | Planejado |
+| BLOG | Artigos e publicações | Planejado |
+
+Matemática Comentada:
+https://mat.edriobranco.com/
+
+## 3. Tecnologias
+
+- Astro
+- HTML5
+- CSS
+- TypeScript
+- SVG
+- Node.js
+- npm
+- Git e GitHub
+- GitHub Actions
+- GitHub Pages
+
+## 4. Arquitetura
 
 ```text
-/
+edriobranco-home/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── public/
+│   ├── images/
+│   │   └── hero-science.svg
+│   └── favicon.svg
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/
+│   │   ├── Footer.astro
+│   │   ├── Header.astro
+│   │   ├── Hero.astro
+│   │   ├── Logo.astro
+│   │   ├── PortalCard.astro
+│   │   └── PortalIcon.astro
+│   ├── data/
+│   │   └── portais.ts
+│   ├── layouts/
+│   │   └── Base.astro
+│   ├── pages/
+│   │   └── index.astro
+│   └── styles/
+│       └── global.css
+├── astro.config.mjs
+├── package.json
+└── README.md
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+A arquitetura separa conteúdo, apresentação,
+estilização e recursos vetoriais.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Os cartões são gerados automaticamente a partir
+dos dados cadastrados em `src/data/portais.ts`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 5. Desenvolvimento local
 
-## 🧞 Commands
+Instalação das dependências:
 
-All commands are run from the root of the project, from a terminal:
+```bash
+npm ci
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Servidor de desenvolvimento:
 
-## 👀 Want to learn more?
+```bash
+npm run dev
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Compilação para produção:
+
+```bash
+npm run build
+```
+
+Visualização da versão compilada:
+
+```bash
+npm run preview
+```
+
+A pasta `dist/` é gerada automaticamente pelo Astro
+e não deve ser editada manualmente.
+
+## 6. Publicação
+
+A publicação é realizada automaticamente pelo
+GitHub Actions após o envio de alterações à
+branch `main`.
+
+Fluxo de publicação:
+
+Desenvolvimento → Commit → Push → Build → Deploy
+
+Hospedagem: GitHub Pages.
+
+Gerenciamento DNS: Cloudflare.
+
+## 7. Identidade visual
+
+O projeto utiliza uma identidade visual técnica,
+científica e institucional.
+
+Características principais:
+
+- Azul profundo como cor institucional.
+- Verde-petróleo como cor de destaque.
+- Dourado como elemento complementar.
+- Ícones e ilustrações vetoriais em SVG.
+- Componentes reutilizáveis.
+- Layout responsivo.
+- Grade automática de portais.
+- Baixo consumo de recursos.
+
+## 8. Histórico de versões
+
+### v0.11 — 06/12/2026
+
+Refatoração e escalabilidade.
+
+- Uniformização das dimensões dos cartões.
+- Grade responsiva automática com CSS Grid.
+- Eliminação do destaque dimensional do MAT.
+- Separação entre identificadores e ícones.
+- Inclusão de ícone genérico reutilizável.
+- Aperfeiçoamento da estrutura TypeScript.
+- Alinhamento das áreas de acesso.
+- Testes de expansão com nove portais.
+- Validação em desktop, tablet e smartphone.
+- Preservação da identidade visual original.
+- Publicação automatizada validada.
+
+### v0.10 — 05/12/2026
+
+Primeira versão funcional.
+
+- Implantação do frontend principal.
+- Criação da identidade visual inicial.
+- Arquitetura modular em Astro.
+- Integração com Matemática Comentada.
+- Configuração do GitHub Actions.
+- Publicação no GitHub Pages.
+- Integração com domínio próprio e HTTPS.
+
+## 9. Roadmap
+
+- Expansão dos portais temáticos.
+- Consolidação do Design System.
+- Aperfeiçoamento da acessibilidade.
+- Melhoria dos metadados e SEO.
+- Desenvolvimento de componentes compartilhados.
+- Integração de recursos científicos interativos.
+
+---
+
+EDRIOBRANCO — Ciência, Tecnologia e Educação.
