@@ -101,9 +101,9 @@ export const portais: Portal[] = [
         descricao:
             'Conteúdo técnico, normativo e didático.',
 
-        status: 'planejado',
+        status: 'disponivel',
 
-        url: null
+        url: 'https://sci.edriobranco.com/'
     },
 
 
